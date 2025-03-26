@@ -126,3 +126,11 @@ detrended_data(sub, :) = y - trend(sub, :);
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/data_trend_separate_p2.png)
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/data_trend_separate_p3.png)
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/data_trend_separate_p4.png)
+
+---
+
+### exclude subs
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/delete%20data/sub%206.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/delete%20data/sub%2010.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/delete%20data/sub%2012.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/delete%20data/sub%2033.png)
