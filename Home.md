@@ -40,7 +40,7 @@ detrended_data(i, :) = y - trend(i, :);
 
 ---
 
-detrend data for each subs
+### trend data for each subs
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/data_trend(p1).png)
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/data_trend(p2).png)
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/data_trend(p3).png)
@@ -77,7 +77,7 @@ detrended_data = data - trend;
 
 ---
 
-trend data for each subs
+### trend data for each subs
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/data_trend_p1_movmean.png)
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/data_trend_p2_movmean.png)
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/data_trend_p3_movmean.png)
@@ -121,7 +121,7 @@ detrended_data(sub, :) = y - trend(sub, :);
 
 ---
 
-trend for each subs
+### trend for each subs
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/data_trend_separate_p1.png)
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/data_trend_separate_p2.png)
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/data_trend_separate_p3.png)
