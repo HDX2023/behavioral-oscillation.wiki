@@ -14,6 +14,59 @@ Welcome to the behavioral-oscillation wiki!
 ### FFT Corrected
 ![FFT Corrected](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/no%20detrend/fft.png)
 ---
+## S-G Detrending_7
+```matlab
+w = 7; % 窗口大小
+polyOrder = 2; % 多项式阶数
+trend = sgolayfilt(permute_data, polyOrder, w, [], 2); % 按时间维度进行滤波
+detrend_data = data - trend;
+```
+**Significant frequency**: **7 Hz**
+### Raw Data
+![Raw Data](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/no%20detrend/raw%20data.png)```
+
+### Trend
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_7/trend%20all.png)
+
+### Detrend all
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_7/detrend%20all.png)
+
+### Detrend data for each subs
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_7/detrend%20p1.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_7/detrend%20p2.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_7/detrend%20p3.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_7/detrend%20p4.png)
+
+### P_value
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_7/p_value.png)
+
+### fft_corrected
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_7/fft_w7.png)
+
+## S-G Detrending_9
+```matlab
+w = 9; % 窗口大小
+polyOrder = 2; % 多项式阶数
+trend = sgolayfilt(permute_data, polyOrder, w, [], 2); % 按时间维度进行滤波
+detrend_data = data - trend;
+```
+### Trend
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_9/trend%20all.png)
+
+### Detrend all
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_9/detrend%20all.png)
+
+### Detrend data for each subs
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_9/detrend%20p1.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_9/detrend%20p2.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_9/detrend%20p3.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_9/detrend%20p4.png)
+
+### P_value
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_9/p_value.png)
+
+### fft_corrected
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_9/fft.png)
 
 ## U-shape Detrending
 ```matlab
@@ -21,7 +74,6 @@ p = polyfit(x, y, 2);
 trend(i, :) = polyval(p, x);  
 detrended_data(i, :) = y - trend(i, :);
 ```
-**Significant frequency**: **9 Hz**
 
 ### Raw Data
 ![Raw Data](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/no%20detrend/raw%20data.png)
@@ -32,101 +84,11 @@ detrended_data(i, :) = y - trend(i, :);
 ### Detrended Data
 ![Detrended Data](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/detrended%20data%20ushape.png)
 
-### FFT P-value
-![FFT P-value](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/p_value%20ushape.png)
+### permute raw_data P-value
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/permutecorr_pvalue.png)
 
 ### FFT Corrected
-![FFT Corrected](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/fft(0.2047%20%2B0.002).png)
-
----
-
-### trend data for each subs
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/data_trend(p1).png)
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/data_trend(p2).png)
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/data_trend(p3).png)
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/data_trend(p4).png)
-
----
-
-## Movmean Detrending (Song et al. 2014)
-```matlab
-% 滑动窗口大小 90 ms
-window_size = 9;  
-% 计算趋势信号
-trend = movmean(data, window_size, 2, 'Endpoints', 'shrink'); % step = 10 ms
-% 去趋势
-detrended_data = data - trend;
-```
-
-**Significant frequency**: **[14 21] Hz**
-
-### Raw Data
-![Raw Data](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/no%20detrend/raw%20data.png)
-
-### Trend
-![Trend](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/trend_movmean.png)
-
-### Detrended Data
-![Detrended Data](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/detrended_data_movmean.png)
-
-### FFT P-value
-![FFT P-value](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/pvalue_movmean.png)
-
-### FFT Corrected
-![FFT Corrected](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/fft_ws_90.png)
-
----
-
-### trend data for each subs
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/data_trend_p1_movmean.png)
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/data_trend_p2_movmean.png)
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/data_trend_p3_movmean.png)
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20movmean/trend_data_movmean_p4.png)
-
----
-
-## Two-Phase Linear Detrending ([-100,0] & [10,100])
-```matlab
-% 1. 对 [-100,0] 进行线性拟合
-idx1 = t <= 0;  
-p1 = polyfit(t(idx1), y(idx1), 1);  
-trend1 = polyval(p1, t(idx1));
-
-% 2. 对 [10,100] 进行线性拟合
-idx2 = t > 0;  
-p2 = polyfit(t(idx2), y(idx2), 1);  
-trend2 = polyval(p2, t(idx2));
-
-% 3. 组合趋势
-trend(sub, :) = [trend1 trend2];
-
-% 4. 计算去趋势数据
-detrended_data(sub, :) = y - trend(sub, :);
-```
-
-### Raw Data
-![Raw Data](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/no%20detrend/raw%20data.png)
-
-### Trend
-![Trend](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/trend_separte.png)
-
-### Detrended Data
-![Detrended Data](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/detrend_seperate.png)
-
-### FFT P-value
-![FFT P-value](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/p_value_separate.png)
-
-### FFT Corrected
-![FFT Corrected](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/fft_seperate.png)
-
----
-
-### trend for each subs
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/data_trend_separate_p1.png)
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/data_trend_separate_p2.png)
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/data_trend_separate_p3.png)
-![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20saparately/data_trend_separate_p4.png)
-
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/permutecorr_fft.png)
 ---
 
 ### exclude subs
