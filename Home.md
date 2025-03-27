@@ -14,6 +14,38 @@ Welcome to the behavioral-oscillation wiki!
 ### FFT Corrected
 ![FFT Corrected](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/no%20detrend/fft.png)
 ---
+
+## S-G Detrending_5
+```matlab
+w = 5; % 窗口大小
+polyOrder = 2; % 多项式阶数
+trend = sgolayfilt(permute_data, polyOrder, w, [], 2); % 按时间维度进行滤波
+detrend_data = data - trend;
+```
+**Significant frequency**: **5-8 Hz、11-12 Hz**
+
+### Raw Data
+![Raw Data](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/no%20detrend/raw%20data.png)
+
+### Trend
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_5/trend%20all.png)
+### Detrend all
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_5/detrend%20all.png)
+
+### Detrend data for each subs
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_5/detrend%20P1.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_5/detrend%20P2.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_5/detrend%20P3.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_5/detrend%20P4.png)
+
+### P_value
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_5/p_value.png)
+
+### fft_corrected
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_5/fft.png)
+
+---
+
 ## S-G Detrending_7
 ```matlab
 w = 7; % 窗口大小
@@ -22,8 +54,6 @@ trend = sgolayfilt(permute_data, polyOrder, w, [], 2); % 按时间维度进行�
 detrend_data = data - trend;
 ```
 **Significant frequency**: **7 Hz**
-### Raw Data
-![Raw Data](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/no%20detrend/raw%20data.png)```
 
 ### Trend
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20sg/w_7/trend%20all.png)
