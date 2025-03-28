@@ -114,6 +114,12 @@ detrended_data(i, :) = y - trend(i, :);
 ### Detrended Data
 ![Detrended Data](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/detrended%20data%20ushape.png)
 
+### Detrended Data for each subs
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/detrend%20p1.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/detrend%20p2.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/detrend%20p3.png)
+![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/detrend%20p4.png)
+
 ### permute raw_data P-value
 ![](https://github.com/HDX2023/behavioral-oscillation/blob/main/selected%20data%20ana/detrend%20ushape/permutecorr_pvalue.png)
 
